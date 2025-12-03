@@ -1,18 +1,8 @@
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine
+from sqlalchemy.orm import DeclarativeBase
 
-engine = create_engine('sqlite:///mydatabase.db')
+engine = create_engine('sqlite:////test.db')
+base = DeclarativeBase
 
-conn = engine.connect()
-
-conn.execute(text("CREATE TABLE IF NOT EXISTS people (name str, age int)"))
-
-conn.commit()
-
-
-from sqlalchemy.orm import Session
-
-session = Session(engine)
-
-session.execute(text('INSERT INTO people VALUES ("Mike", 30)'))
-
-session.commit()
+def init_db():
+    return base
